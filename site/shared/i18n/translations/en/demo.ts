@@ -170,7 +170,8 @@ export default {
     { id: 'cdn', label: 'HTML / CDN' },
     { id: 'esm', label: 'Package / ESM' },
   ],
-  reset: 'Reset this preview',
+  samplesLabel: 'Try it',
+  reset: 'Reset',
   dismiss: 'Dismiss notification',
   cancel: 'Cancel export',
 } as const

@@ -3,11 +3,13 @@ import DemoStudio from './DemoStudio.astro'
 import DemoPanel from './DemoPanel.astro'
 import DemoFooter from './DemoFooter.astro'
 import Button from './Button.astro'
+import TryBar from './TryBar.astro'
 import Disclosure from './Disclosure.astro'
 import DemoCode from './DemoCode.astro'
 import ToastDiagram from './ToastDiagram.astro'
 import t, { presets, type DemoPreset } from '../i18n/translations/en/demo'
 import { bodyFor } from '../lib/demo-source'
+import { tries } from '../lib/demo-tries'
 import '../lib/demo-styles.css'
 interface Props {
   preset?: DemoPreset
@@ -21,42 +23,43 @@ const Frame = framed ? DemoStudio : 'div'
 
 <div data-ui class:list={['playground']}>
   <Frame>
-    <DemoPanel label={copy.label} tagline={t.previewTagline}>
-      <div class:list={['specimen']}>
-        <package-site-demo
-          data-notify-demo
-          data-preset={preset}
-          class:list={['notify-demo']}
-          role="group"
-          aria-label={copy.eyebrow}
-        >
-          <Fragment set:html={bodyFor(preset)} />
-          <div class:list={['notify-demo-actions']}>
-            <Button data-demo-action disabled>
-              {copy.action}
-            </Button>
-            {['persistent', 'history'].includes(preset) && (
-              <Button data-demo-dismiss variant="secondary">
-                {t.dismiss}
+    <package-site-demo data-notify-demo data-preset={preset} role="group" aria-label={copy.eyebrow}>
+      <DemoPanel label={copy.label} tagline={t.previewTagline}>
+        <div class:list={['specimen']}>
+          <div class:list={['notify-demo']}>
+            <Fragment set:html={bodyFor(preset)} />
+            <div class:list={['notify-demo-actions']}>
+              <Button data-demo-action disabled>
+                {copy.action}
               </Button>
-            )}
-            {preset === 'task' && (
-              <Button data-demo-cancel disabled variant="secondary">
-                {t.cancel}
-              </Button>
-            )}
-            <Button data-demo-reset variant="ghost">
-              {t.reset}
-            </Button>
+              {['persistent', 'history'].includes(preset) && (
+                <Button data-demo-dismiss variant="secondary">
+                  {t.dismiss}
+                </Button>
+              )}
+              {preset === 'task' && (
+                <Button data-demo-cancel disabled variant="secondary">
+                  {t.cancel}
+                </Button>
+              )}
+            </div>
+            <noscript>
+              <p>{t.noscript}</p>
+            </noscript>
           </div>
-          <noscript>
-            <p>{t.noscript}</p>
-          </noscript>
-        </package-site-demo>
-        <ToastDiagram preset={preset} />
-      </div>
-    </DemoPanel>
-    <DemoFooter note={copy.note} controls={false} />
+          <ToastDiagram preset={preset} />
+        </div>
+      </DemoPanel>
+      <DemoFooter note={copy.note}>
+        <TryBar reset={{ 'data-demo-reset': true }}>
+          {Object.keys(tries[preset] ?? {}).map(label => (
+            <Button variant="secondary" data-try={label}>
+              {label}
+            </Button>
+          ))}
+        </TryBar>
+      </DemoFooter>
+    </package-site-demo>
   </Frame>
   {showCode && (
     <Disclosure class:list={['code-disclosure']}>
@@ -72,7 +75,8 @@ const Frame = framed ? DemoStudio : 'div'
   import { browser, destroyToaster } from '@samline/notify'
   import '@samline/notify/style.css'
   import { scenarios } from '../lib/demo-behavior.js'
-  import { messages } from '../i18n/translations/en/demo'
+  import { messages, type DemoPreset } from '../i18n/translations/en/demo'
+  import { tries } from '../lib/demo-tries'
 
   // All previews share the page's one toaster. Start every configuration from
   // the same baseline, so a preview's position or direction never leaks into the
@@ -109,12 +113,25 @@ const Frame = framed ? DemoStudio : 'div'
       messages,
       lifecycle.signal
     )
-    element.querySelector<HTMLButtonElement>('[data-demo-action]')!.disabled = false
+    const action = element.querySelector<HTMLButtonElement>('[data-demo-action]')!
+    const reset = element.querySelector<HTMLButtonElement>('[data-demo-reset]')!
+    const cases = tries[element.dataset.preset as DemoPreset]
+    for (const button of element.querySelectorAll<HTMLButtonElement>('[data-try]'))
+      button.addEventListener(
+        'click',
+        () => {
+          reset.click()
+          cases?.[button.dataset.try!]?.(element)
+          action.click()
+        },
+        { signal: lifecycle.signal }
+      )
+    action.disabled = false
     element.removeAttribute('inert')
     element.dataset.ready = 'true'
     return () => {
       // Reset first: it cancels pending work and dismisses the preview's toasts.
-      element.querySelector<HTMLButtonElement>('[data-demo-reset]')!.click()
+      reset.click()
       lifecycle.abort()
       element.dataset.ready = 'false'
       previews -= 1

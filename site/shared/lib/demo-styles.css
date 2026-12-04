@@ -147,14 +147,6 @@
   border-color: transparent;
   color: var(--palette-on-accent, #fff);
 }
-.notify-demo-actions [data-demo-reset]:not(.btn) {
-  min-height: 2.5rem;
-  padding-inline: 1rem;
-  border-radius: var(--radius-pill, 624.9375rem);
-  color: var(--color-text-muted, #5f5763);
-  border-color: var(--color-border, #b7adb9);
-  background: transparent;
-}
 .notify-demo-actions button:disabled,
 .notify-receipt button:disabled {
   opacity: 0.5;
@@ -170,10 +162,6 @@
   .notify-receipt-actions button:first-child:enabled:hover {
     background: var(--palette-accent-hover, #92400e);
     border-color: transparent;
-  }
-  .notify-demo-actions [data-demo-reset]:not(.btn):enabled:hover {
-    color: var(--color-accent, #b45309);
-    background: var(--color-accent-soft, #fef3c7);
   }
   .notify-demo-actions .btn-primary:disabled:hover {
     background: var(--color-accent);
