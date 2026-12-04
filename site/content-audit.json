@@ -415,7 +415,7 @@
     },
     {
       "source": "package.json",
-      "sha256": "0ea32eb19bd38efb1e294b806b257e6578307e527468bf41b33fb990f828d0aa",
+      "sha256": "0ab990a9d71472400030321f610a38f40c1441b8cc605cd0ff667005e93a671b",
       "destination": "project.config.json",
       "reviewed": true
     },
@@ -810,7 +810,7 @@
     "sources": [
       {
         "source": "shared/lib/demo-styles.css",
-        "sha256": "a0b6e6d32c11bdd3b031da55984b24c04e8344de847443d7164b6a6f5dca3626"
+        "sha256": "4714cabad08191ecb2c2b00a413c3680a028cd9c764960cc46f27255522a1cbf"
       },
       {
         "source": "shared/lib/demo-source.ts",
@@ -822,7 +822,7 @@
       },
       {
         "source": "shared/components/Playground.astro",
-        "sha256": "31d8190729a9ccb23e9e975155966c214e0975998427ebe40aee27761409b27f"
+        "sha256": "2cc7e192f4bddcba26224d1fd424af18229ff563619bc24a35eb7d0ff72683b6"
       },
       {
         "source": "shared/components/TextField.astro",

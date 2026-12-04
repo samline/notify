@@ -30,6 +30,15 @@ test('open notification flows remain accessible in both themes', async ({ page }
         await expect(scope.locator('[data-demo-result]')).toContainText('CSV generated')
       await page.addScriptTag({ content: axe })
       await page.evaluate(() => document.fonts.ready)
+      // Reduced motion keeps a short fade: measure the colors once it ends.
+      await page.evaluate(() =>
+        Promise.allSettled(
+          document
+            .getAnimations()
+            .filter(item => item.effect?.getComputedTiming().endTime !== Infinity)
+            .map(item => item.finished)
+        )
+      )
       const violations = await page.evaluate(async () => {
         const result = await (window as any).axe.run('[data-notify-toaster]', {
           runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice'] },
