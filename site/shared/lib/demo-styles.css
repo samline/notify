@@ -44,7 +44,7 @@
   font: 400 1rem/1.5 var(--font-sans, system-ui, sans-serif);
   color: var(--color-text, #26232b);
   background: var(--color-bg-soft, #f4f2f7);
-  border: 0.0625rem solid var(--color-border, #b7adb9);
+  border: 0.0625rem solid var(--color-field-border, #857a89);
   border-radius: var(--radius-control, 0.5rem);
   transition: border-color var(--duration-ui, 180ms) var(--ease-ui, ease);
 }
@@ -90,7 +90,7 @@
   .notify-demo-field input:enabled:hover,
   .notify-demo-field select:enabled:hover,
   .notify-receipt textarea:enabled:hover {
-    border-color: var(--palette-border-hover, #8d7a98);
+    border-color: var(--color-accent, #6b5578);
   }
 }
 .notify-demo-field progress {
@@ -286,4 +286,9 @@
 .notify-demo-actions button {
   overflow-wrap: anywhere;
   max-width: 100%;
+}
+
+.notify-demo-hint {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted, #5f5763);
 }

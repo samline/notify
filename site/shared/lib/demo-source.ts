@@ -87,7 +87,12 @@ ${bodyFor(preset)}
 <div class="notify-demo-actions">
 <button type="button" data-demo-action>${presets[preset].action}</button>
 ${['persistent', 'history'].includes(preset) ? `<button type="button" data-demo-dismiss>${t.dismiss}</button>` : ''}
-${preset === 'task' ? `<button type="button" data-demo-cancel disabled>${t.cancel}</button>` : ''}
+${preset === 'task' ? `<button type="button" data-demo-cancel disabled aria-describedby="cancel-hint">${t.cancel}</button>` : ''}
 <button type="button" data-demo-reset>${t.reset}</button>
 </div>
-</section>`
+${
+  preset === 'task'
+    ? `<p class="notify-demo-hint" id="cancel-hint">${t.cancelHint}</p>
+`
+    : ''
+}</section>`

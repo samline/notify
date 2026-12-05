@@ -4,7 +4,7 @@ export const presets = {
     label: 'Save changes',
     eyebrow: 'Profile settings',
     heading: 'A little more like you.',
-    description: 'Update your public display name. Nothing leaves this page.',
+    description: 'Press Save changes to update your public display name. Nothing leaves this page.',
     action: 'Save changes',
     note: 'A loading notification becomes a success on the same id. The saved name stays visible in the form.',
     initial: 'Your profile is up to date.',
@@ -16,7 +16,8 @@ export const presets = {
     label: 'Error and retry',
     eyebrow: 'Report delivery',
     heading: 'Your report, ready to send.',
-    description: 'Send the October report. The first simulated request fails; retrying succeeds.',
+    description:
+      'Press Send report. The first simulated request fails; press Retry sending in the notification and it succeeds.',
     action: 'Send report',
     note: 'An error stays available with a real Retry action. Retry changes the local delivery receipt.',
     initial: 'October report · Not sent',
@@ -26,7 +27,8 @@ export const presets = {
     label: 'Progress updates',
     eyebrow: 'Asset library',
     heading: 'Make room for the next idea.',
-    description: 'Upload campaign-cover.jpg, a 2.4 MB sample asset. Progress is simulated locally.',
+    description:
+      'Press Upload sample to send campaign-cover.jpg, a 2.4 MB sample asset. Progress is simulated locally.',
     action: 'Upload sample',
     note: 'A manual loading toast updates by id, then becomes success. Repeated clicks cannot start overlapping uploads.',
     initial: 'campaign-cover.jpg · Ready',
@@ -37,7 +39,7 @@ export const presets = {
     eyebrow: 'Team inbox',
     heading: 'Keep a clear inbox.',
     description:
-      'Archive the launch checklist. Use Undo in the notification to bring the same item back.',
+      'Press Archive checklist, then press Undo in the notification to bring the same item back.',
     action: 'Archive checklist',
     note: 'The toast action restores the item in the page. Archiving is a local preview, not a connected inbox.',
     initial: 'Launch checklist · In your inbox',
@@ -48,7 +50,7 @@ export const presets = {
     eyebrow: 'Workspace access',
     heading: 'An invitation waiting for you.',
     description:
-      'Keep an invitation notice open while you read. Its details also remain on the page.',
+      'Press Show invitation to keep a notice open while you read. Its details also remain on the page.',
     action: 'Show invitation',
     note: 'duration: Infinity leaves time to read. A native close button and an explicit dismiss action keep the notice under your control.',
     initial: 'Studio workspace · Invitation available',
@@ -59,7 +61,7 @@ export const presets = {
     eyebrow: 'Release desk',
     heading: 'A release ready for review.',
     description:
-      'Open a release card, write a note inside the notification and save it back to the page. Your integration owns the DOM and appearance.',
+      'Press Show release receipt, write a note inside the notification and press Save release note. Your integration owns the DOM and appearance.',
     action: 'Show release receipt',
     note: 'toast.custom uses safe DOM construction. Your integration supplies the custom appearance and close action.',
     initial: 'Release 4.0.0 · Ready for review',
@@ -70,7 +72,7 @@ export const presets = {
     eyebrow: 'Notification preferences',
     heading: 'Put feedback where it belongs.',
     description:
-      'Choose position, theme and reading direction. Preview the same notification, then apply changes while it is still open.',
+      'Choose Position, Theme and Reading direction, then press Preview preference. Change them again while the notification is open to apply them.',
     action: 'Preview preference',
     note: 'update() preserves omitted settings. Corner toasts swipe toward their edges; centered toasts swipe vertically.',
     initial: 'Bottom right · Follows the page theme',
@@ -81,7 +83,7 @@ export const presets = {
     eyebrow: 'Activity log',
     heading: 'A useful record of what happened.',
     description:
-      'Create a local activity entry, dismiss its notification, then compare the active state and history.',
+      'Press Add activity, then Dismiss notification, and compare the active state and history.',
     action: 'Add activity',
     note: 'getToasts() excludes dismissed records. getHistory() keeps the latest record for each id until reset, not an append-only event log.',
     initial: 'No activity in this preview yet.',
@@ -92,7 +94,7 @@ export const presets = {
     eyebrow: 'Workspace invitation',
     heading: 'The right access, before you join.',
     description:
-      'Review an Editor invitation to Studio. Read its permissions, then join or choose Not now. This is a local decision preview.',
+      'Press Review invitation, read the permissions, then press Join workspace or Not now. This is a local decision preview.',
     action: 'Review invitation',
     initial: 'Studio · Editor invitation pending',
     note: 'action and cancel offer two real outcomes. closeOnClick: false keeps the same notification alive while Review becomes Join. A notification supports a lightweight choice; use a dialog for a blocking decision.',
@@ -103,7 +105,7 @@ export const presets = {
     eyebrow: 'Studio activity',
     heading: 'Catch up without losing your place.',
     description:
-      'Play a local sequence of uploads, comments and transfer alerts. The page retains the feed while notifications stack, expire or are dismissed.',
+      'Press Play workspace activity to run a local sequence of uploads, comments and transfer alerts. The page retains the feed while notifications stack, expire or are dismissed.',
     action: 'Play workspace activity',
     initial: 'No new workspace activity.',
     note: 'Normal, success, info, warning and error messages share one stack. Change its visible limit and expansion live. Hover or focus to pause a timer, use Alt+T from outside a field, or swipe a corner notification. Auto-close and manual dismissal are counted separately.',
@@ -114,7 +116,7 @@ export const presets = {
     eyebrow: 'Reports',
     heading: 'Your numbers, ready to take with you.',
     description:
-      'Generate a small CSV from local sample data. Try success, a simulated server error, or cancel the pending operation. No request leaves this page.',
+      'Choose a Sample service response, then press Generate CSV for a small CSV from local sample data. Press Cancel export while it runs. No request leaves this page.',
     action: 'Generate CSV',
     initial: 'October report · Ready to export',
     note: 'toast.promise follows the operation; unwrap() gives the original result to your application. An AbortController cancels the work. finally releases the form in every outcome. Notify does not cancel requests for you.',
@@ -174,6 +176,7 @@ export default {
   reset: 'Reset',
   dismiss: 'Dismiss notification',
   cancel: 'Cancel export',
+  cancelHint: 'Cancel export is available while an export is running.',
 } as const
 
 export const fields = {

@@ -38,11 +38,21 @@ const Frame = framed ? DemoStudio : 'div'
                 </Button>
               )}
               {preset === 'task' && (
-                <Button data-demo-cancel disabled variant="secondary">
+                <Button
+                  data-demo-cancel
+                  disabled
+                  variant="secondary"
+                  aria-describedby="notify-cancel-hint"
+                >
                   {t.cancel}
                 </Button>
               )}
             </div>
+            {preset === 'task' && (
+              <p class="notify-demo-hint" id="notify-cancel-hint">
+                {t.cancelHint}
+              </p>
+            )}
             <noscript>
               <p>{t.noscript}</p>
             </noscript>
@@ -126,6 +136,16 @@ const Frame = framed ? DemoStudio : 'div'
         },
         { signal: lifecycle.signal }
       )
+    // On a phone the toasts sit at the bottom of the viewport: keep the control in
+    // use clear of them (see the scroll-margin on [data-demo-action]).
+    action.addEventListener(
+      'click',
+      () => {
+        if (!matchMedia('(width < 48rem)').matches) return
+        requestAnimationFrame(() => action.scrollIntoView({ block: 'nearest' }))
+      },
+      { signal: lifecycle.signal }
+    )
     action.disabled = false
     element.removeAttribute('inert')
     element.dataset.ready = 'true'
@@ -160,6 +180,14 @@ const Frame = framed ? DemoStudio : 'div'
     .specimen {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--space-lg);
+    }
+  }
+  @media (width < 48rem) {
+    [data-demo-action] {
+      scroll-margin-block: 1rem min(9rem, 30dvh);
+    }
+    [data-preset='custom'] [data-demo-action] {
+      scroll-margin-block-end: min(21rem, 45dvh);
     }
   }
   .code-body {
