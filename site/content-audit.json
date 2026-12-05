@@ -810,11 +810,11 @@
     "sources": [
       {
         "source": "shared/lib/demo-styles.css",
-        "sha256": "4714cabad08191ecb2c2b00a413c3680a028cd9c764960cc46f27255522a1cbf"
+        "sha256": "479b8b238af50db23517f6d369757492b4f93f313d3f245ccbd4884456bed5f7"
       },
       {
         "source": "shared/lib/demo-source.ts",
-        "sha256": "dbcdd623037f13c931e6c9348f2c4a8c5b38437a3660bfffb9e464e95f405f02"
+        "sha256": "4981a06ed2d772796a635bc23cd4290267f7bf5ffdf0e8e34a1b1c0d74cb26fb"
       },
       {
         "source": "shared/lib/demo-files.ts",
@@ -822,19 +822,19 @@
       },
       {
         "source": "shared/components/Playground.astro",
-        "sha256": "2cc7e192f4bddcba26224d1fd424af18229ff563619bc24a35eb7d0ff72683b6"
+        "sha256": "97667f3bc88179a5bd38eb55e02727eef64e663acfc5021d481dc325e602f1bc"
       },
       {
         "source": "shared/components/TextField.astro",
-        "sha256": "57243d260ebf8172103d74cc6d90e60444e5257d660311c7305050989a0bbb22"
+        "sha256": "f3a84553a36e4e6196ae2880e23c15208efe16be6b5db4b0e968c3f85ddb0fa5"
       },
       {
         "source": "shared/components/Button.astro",
-        "sha256": "9808f37db4378627712f98cddb39e0d4dd3a0e54c6453e5b7156d99563770bec"
+        "sha256": "c27c00ae6ebbf81d66580cfbe81d20cd9e88219675fa873751b630071f8b7ea7"
       },
       {
         "source": "shared/styles/theme.css",
-        "sha256": "5d5fc0bd14d06f240fc06536e887d0fdded478480afe1932aba3da4e7bb91352"
+        "sha256": "b652904581372be9e46ef41b2d3e7aa421bba065be3b2360189369145d2cbd05"
       }
     ]
   },
