@@ -15,7 +15,7 @@
     "format:check": "prettier --plugin prettier-plugin-astro --check .",
     "test": "node --test tests/*.test.mjs",
     "test:browser": "playwright test",
-    "verify": "bun run check && bun run format:check && bun run test && bun run test:adaptation && bun run build && bun run check:identity && bun run test:browser",
+    "verify": "bun run check && bun run format:check && bun run test && bun run test:adaptation && bun run build && bun run check:identity && bun run test:browser && bun run check:release",
     "configure": "node scripts/configure.mjs",
     "postinstall": "node scripts/assets.mjs",
     "check:release": "bun run check:identity && node scripts/check-release.mjs",
