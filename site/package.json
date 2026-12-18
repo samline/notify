@@ -28,14 +28,14 @@
     "check:identity": "node scripts/check-identity.mjs --package-root .."
   },
   "devDependencies": {
-    "@astrojs/compiler-rs": "0.5.1",
+    "@astrojs/compiler-rs": "0.6.0",
     "@playwright/test": "1.65.2",
     "@samline/notify": "^5.1.0",
     "@types/react": "^19.3.0",
     "@vue/compiler-sfc": "^3.5.44",
     "axe-core": "^4.14.0",
     "esbuild": "^0.28.2",
-    "postcss": "8.5.28",
+    "postcss": "8.5.34",
     "prettier": "^3.9.10",
     "prettier-plugin-astro": "^1.1.1",
     "react": "^19.3.1",
