@@ -20,6 +20,7 @@ allowBuilds:
 # (GHSA-g7r4-m6w7-qqqr); the website toolchain needs current nanoid, postcss
 # and source-map-js.
 overrides:
+  css-what: 8.1.0
   esbuild: ^0.28.2
   nanoid: ^3.3.18
   postcss: ^8.5.28
