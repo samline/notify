@@ -45,9 +45,9 @@ jobs:
       - run: bun run site:build
       - run: bun run site:check:release
 
-  # The browser suite runs as three Playwright projects split by measured
-  # time (see site/playwright.config.ts), one runner each. Chromium is
-  # installed without --with-deps: the runner already has its libraries.
+  # The browser suite runs as three Playwright groups split by measured time
+  # (see site/playwright.config.ts), each in Chromium, Firefox and WebKit, one
+  # runner per group and browser. Only that runner's browser is installed.
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -55,7 +55,8 @@ jobs:
       fail-fast: false
       matrix:
         project: [files, scenarios, site]
-    name: browser (${{ matrix.project }})
+        browser: [chromium, firefox, webkit]
+    name: browser (${{ matrix.project }}, ${{ matrix.browser }})
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
@@ -69,7 +70,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       # Copied CDN examples run against this checkout's own standalone build.
       - run: bun run build
-      - run: pnpm --dir site exec playwright install chromium
-        timeout-minutes: 5
+      - run: pnpm --dir site exec playwright install --with-deps ${{ matrix.browser }}
+        timeout-minutes: 10
       - run: bun run site:build
-      - run: pnpm --dir site exec playwright test --project=${{ matrix.project }}
+      - run: pnpm --dir site exec playwright test --project=${{ matrix.project }}-${{ matrix.browser }}
