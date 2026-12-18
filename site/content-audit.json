@@ -128,7 +128,7 @@
   "sources": [
     {
       "source": "CHANGELOG.md",
-      "sha256": "e3ce8c0fcc45d55c67e4d5e41d45718b59b25ad0e3b79a7ec4dd4055a23ed043",
+      "sha256": "e2f6c9e4e1f943a246d593bb54bbc1d70d5ca6816c573286d752a5332403591b",
       "destination": "docs/src/content.config.ts",
       "reviewed": true
     },
@@ -415,7 +415,7 @@
     },
     {
       "source": "package.json",
-      "sha256": "780b3e1aec8edc8df82dea04c0b708770bc3fb3f5de3494e2bb7c85d4a28703f",
+      "sha256": "94137348e5a5307c24031631f1304e8febdafdff9a50e90a633f44c33f5e5e1f",
       "destination": "project.config.json",
       "reviewed": true
     },

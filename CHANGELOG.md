@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Dates for published releases are the UTC publication dates reported by npm. Versions
 marked as unpublished have a Git tag but are not present in the npm registry.
 
+## [Unreleased]
+
+### Fixed
+
+- Resolve CommonJS imports to CommonJS declarations in TypeScript node16 and node18 modes.
+
 ## [5.1.0] - 2026-11-27
 
 ### Fixed
