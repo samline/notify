@@ -415,7 +415,7 @@
     },
     {
       "source": "package.json",
-      "sha256": "94137348e5a5307c24031631f1304e8febdafdff9a50e90a633f44c33f5e5e1f",
+      "sha256": "c73e57da3c3f9effe30c09cb61ff98dd7034fe532e57f83ef353a0a542a791ab",
       "destination": "project.config.json",
       "reviewed": true
     },
