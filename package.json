@@ -102,14 +102,14 @@
   "devDependencies": {
     "@playwright/test": "1.65.2",
     "@types/node": "^24.19.2",
-    "@vitest/coverage-v8": "^5.0.5",
+    "@vitest/coverage-v8": "^5.1.2",
     "esbuild": "^0.28.2",
     "jsdom": "^26.1.0",
-    "prettier": "^3.9.10",
+    "prettier": "^3.10.2",
     "tsup": "^8.5.1",
     "typescript": "^5.9.3",
-    "vite": "7.3.8",
-    "vitest": "^5.0.5"
+    "vite": "8.4.2",
+    "vitest": "^5.1.2"
   },
   "unpkg": "./dist/browser/notify.global.js",
   "jsdelivr": "./dist/browser/notify.global.js",
