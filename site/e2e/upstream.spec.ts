@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { lastCopied, recordClipboard } from './clipboard'
 
 test('all destinations load only local WOFF2 faces and two heading preloads', async ({ page }) => {
   for (const path of ['./', 'examples/', 'docs/']) {
@@ -7,8 +8,11 @@ test('all destinations load only local WOFF2 faces and two heading preloads', as
     page.on('request', record)
     await page.goto(path)
     await page.evaluate(() => document.fonts.ready)
-    const fonts = requests.filter(url => /\.(woff2|ttf)$/.test(url))
-    expect(fonts).toHaveLength(3)
+    // Unique URLs: WebKit requests a preloaded face again when it uses it, and
+    // Firefox only loads the code face once a page renders code with it.
+    const fonts = [...new Set(requests.filter(url => /\.(woff2|ttf)$/.test(url)))]
+    expect(fonts.length).toBeGreaterThanOrEqual(2)
+    expect(fonts.length).toBeLessThanOrEqual(3)
     expect(
       fonts.every(
         url => url.endsWith('.woff2') && new URL(url).origin === new URL(page.url()).origin
@@ -57,7 +61,9 @@ test('delayed scripts reserve command and tab geometry without hiding source', a
     const header = page.locator('#demo .studio-header')
     const headerBefore = await header.boundingBox()
     release()
-    await page.waitForLoadState('networkidle')
+    // Deferred modules run before DOMContentLoaded. Network idle can occur
+    // while a routed module is still paused.
+    await page.waitForLoadState('domcontentloaded')
     await expect(command.locator('button')).toBeVisible()
     await expect(tabs).toBeVisible()
     expect(await command.boundingBox()).toEqual(before)
@@ -103,7 +109,7 @@ test('copy reads live highlighted source and falls back to selecting it when den
   page,
   context,
 }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await recordClipboard(page)
   await page.goto('./')
   const frame = page
     .locator('#how [data-copy-source]:visible')
@@ -114,7 +120,7 @@ test('copy reads live highlighted source and falls back to selecting it when den
     el.textContent = '<p>Live & literal</p>\n'
   })
   await frame.getByRole('button').click()
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('<p>Live & literal</p>\n')
+  expect(await lastCopied(page)).toBe('<p>Live & literal</p>\n')
   await page.evaluate(() =>
     Object.defineProperty(navigator.clipboard, 'writeText', {
       configurable: true,
@@ -226,7 +232,7 @@ test('Docs installation preserves the first code frame position while tabs initi
   const ready = new Promise<void>(resolve => {
     release = resolve
   })
-  await page.route('**/_astro/*.js', async route => {
+  await page.route('**/_astro/Tabs*.js', async route => {
     await ready
     await route.continue()
   })
@@ -235,10 +241,23 @@ test('Docs installation preserves the first code frame position while tabs initi
     const tabs = page.locator('package-site-tabs').first()
     const frame = tabs.locator('[data-panel]').first().locator('.code-frame')
     await frame.waitFor({ state: 'visible' })
-    await page.evaluate(() => document.fonts.ready)
+    await frame.evaluate(async element => {
+      const style = getComputedStyle(element.querySelector('code') || element)
+      const fonts = await document.fonts.load(style.fontSize + ' ' + style.fontFamily)
+      if (!fonts.length) throw new Error('Missing code font')
+      await Promise.all(
+        Array.from(document.fonts)
+          .filter(face => face.status === 'loading')
+          .map(face => face.loaded)
+      )
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+    })
+    await expect(tabs.locator('[data-tabs]')).toHaveAttribute('inert', '')
     const before = await frame.boundingBox()
     release()
     await expect(tabs.locator('[data-tabs]')).not.toHaveAttribute('inert')
+    await page.evaluate(() => document.fonts.ready)
+
     expect(await frame.boundingBox()).toEqual(before)
   } finally {
     release()

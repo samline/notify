@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { lastCopied, recordClipboard } from './clipboard'
 import { readFile, readdir } from 'node:fs/promises'
 import { codeColors } from '../shared/testing/code-colors'
 import { project } from '../shared/lib/project.mjs'
@@ -109,28 +110,31 @@ test('Home, Examples and Docs share the title font pairing and actual preview', 
     await expect(page.locator('li[data-notify-toast][data-type="success"]')).toBeVisible()
   }
 })
-test('file tabs copy exact highlighted source and feedback resets independently', async ({
-  page,
-  context,
-}) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
-  for (const path of ['examples/', 'docs/guides/examples/']) {
-    await page.goto(path || './')
-    await page.getByText('Explore the code', { exact: true }).first().click()
-    const viewer = page.locator('[data-code-files]').filter({ visible: true }).first()
-    for (const label of ['HTML', 'CSS', 'JavaScript', 'Complete file']) {
-      await viewer.getByRole('tab', { name: label, exact: true }).click()
-      const panel = viewer.getByRole('tabpanel', { name: label, exact: true })
-      const text = await panel.locator('code').textContent()
-      expect(await panel.locator('code span[style]').count()).toBeGreaterThan(2)
-      const copy = panel.getByRole('button')
-      await copy.click()
-      expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(text)
-      await expect(copy).toContainText('Copied!')
-      await expect(copy).toContainText('Copy', { timeout: 4000 })
+for (const path of ['examples/', 'docs/guides/examples/'])
+  test(
+    path + ' file tabs copy exact highlighted source and feedback resets independently',
+    async ({ page }) => {
+      await recordClipboard(page)
+      await page.goto(path)
+      await page.clock.install()
+      await page.getByText('Explore the code', { exact: true }).first().click()
+      const viewer = page.locator('[data-code-files]').filter({ visible: true }).first()
+      for (const label of ['HTML', 'CSS', 'JavaScript', 'Complete file']) {
+        await viewer.getByRole('tab', { name: label, exact: true }).click()
+        const panel = viewer.getByRole('tabpanel', { name: label, exact: true })
+        const text = await panel.locator('code').textContent()
+        expect(await panel.locator('code span[style]').count()).toBeGreaterThan(2)
+        const copy = panel.getByRole('button')
+        const feedback = copy.locator('[data-copy-label]')
+        const initial = await feedback.textContent()
+        await copy.click()
+        expect(await lastCopied(page)).toBe(text)
+        await expect(copy).toContainText('Copied!')
+        await page.clock.fastForward(2001)
+        await expect(feedback).toHaveText(initial!)
+      }
     }
-  }
-})
+  )
 test('copied files and complete document actually run', async ({ page, context }) => {
   await page.goto('examples/')
   await page.getByText('Explore the code', { exact: true }).first().click()
@@ -247,35 +251,36 @@ test('no JavaScript preserves content, code, alternative installs and mobile nav
   await expect(page.getByRole('navigation', { name: 'Mobile navigation' })).toBeVisible()
   await context.close()
 })
-test('all pages pass automated accessibility checks in both themes', async ({ page }) => {
-  test.setTimeout(120000)
-  const axe = await readFile(
-    new URL('../node_modules/axe-core/axe.min.js', import.meta.url),
-    'utf8'
-  )
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  for (const path of paths) {
-    await page.goto(path || './')
-    await page.addScriptTag({ content: axe })
-    for (const theme of ['dark', 'light']) {
-      await page.evaluate(async theme => {
-        document.documentElement.dataset.theme = theme
-        await document.fonts.ready
-        await Promise.all(document.getAnimations().map(a => a.finished.catch(() => {})))
-      }, theme)
-      const violations = await page.evaluate(async () => {
-        const result = await (window as any).axe.run(document, {
-          runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice'] },
+for (const path of paths)
+  for (const theme of ['dark', 'light'])
+    test(
+      (path || 'home') + ' passes automated accessibility checks in ' + theme,
+      async ({ page }) => {
+        test.setTimeout(120000)
+        const axe = await readFile(
+          new URL('../node_modules/axe-core/axe.min.js', import.meta.url),
+          'utf8'
+        )
+        await page.emulateMedia({ reducedMotion: 'reduce' })
+        await page.goto(path || './')
+        await page.addScriptTag({ content: axe })
+        await page.evaluate(async theme => {
+          document.documentElement.dataset.theme = theme
+          await document.fonts.ready
+          await Promise.all(document.getAnimations().map(a => a.finished.catch(() => {})))
+        }, theme)
+        const violations = await page.evaluate(async () => {
+          const result = await (window as any).axe.run(document, {
+            runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice'] },
+          })
+          return result.violations.map((item: any) => ({
+            id: item.id,
+            nodes: item.nodes.map((n: any) => n.target),
+          }))
         })
-        return result.violations.map((item: any) => ({
-          id: item.id,
-          nodes: item.nodes.map((n: any) => n.target),
-        }))
-      })
-      expect(violations, `${path} ${theme}`).toEqual([])
-    }
-  }
-})
+        expect(violations, `${path} ${theme}`).toEqual([])
+      }
+    )
 
 test('highlighting has the same computed palette across all three routes', async ({ page }) => {
   for (const theme of ['dark', 'light']) {

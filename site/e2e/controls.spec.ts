@@ -94,7 +94,7 @@ for (const theme of ['light', 'dark']) {
     await expect(card).toHaveCSS('font-family', /Inter/)
     const editor = page.getByRole('textbox', { name: 'Release note', exact: true })
     await editor.fill('Readable at enlarged text')
-    await editor.press('Tab')
+    await editor.press(await traversal(page))
     const save = page.getByRole('button', { name: 'Save release note', exact: true })
     await expect(save).toBeFocused()
     await save.press('Enter')
@@ -120,3 +120,18 @@ test('disabled actions and checkbox use appropriate cursors and preserve the bra
   await cancel.hover()
   await expect(cancel).toHaveCSS('background-color', background)
 })
+
+async function traversal(page: import('@playwright/test').Page) {
+  const probe = await page.context().newPage()
+  try {
+    await probe.setContent('<input><a href="#ok">link</a>')
+    for (const key of ['Tab', 'Alt+Tab']) {
+      await probe.locator('input').press(key)
+      if (await probe.locator('a').evaluate(el => document.activeElement === el)) return key
+    }
+    throw Error('Cannot traverse link')
+  } finally {
+    await probe.close()
+    await page.bringToFront()
+  }
+}

@@ -24,7 +24,10 @@ test('a running activity stack supports keyboard reading, expiry and manual dism
 test('preferences apply to an existing toast including theme, direction and swipe policy', async ({
   page,
 }) => {
+  // Keep this toast alive while exercising preferences, even on a busy runner.
+  await page.clock.install({ time: new Date('2026-01-01T00:00:00Z') })
   await page.goto('examples/#position')
+  await page.clock.pauseAt(new Date('2026-01-01T01:00:00Z'))
   const scope = page.locator('package-site-demo[data-preset=position]')
   await scope.locator('[data-demo-action]').click()
   await scope.locator('[data-theme]').selectOption('dark')

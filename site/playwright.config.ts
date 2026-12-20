@@ -10,20 +10,34 @@ const origin = `http://127.0.0.1:${requested}`
 // jobs (`--project=<name>`); locally `playwright test` still runs all three.
 // Measured on 2026-11-05: files (copied examples) ≈ 110 s, scenarios ≈ 115 s, site ≈ 85 s.
 const scenarioFiles = /(power|controls|open-state-a11y)\.spec\.ts$/
+const browsers = ['chromium', 'firefox', 'webkit'] as const
+
 export default defineConfig({
   testDir: './e2e',
   workers: 1,
   timeout: 60000,
-  use: { baseURL: origin + project.base, browserName: 'chromium' },
-  projects: [
-    { name: 'files', testMatch: /examples\.spec\.ts$/, grep: /copied/ },
+  use: { baseURL: origin + project.base },
+  // Each time-balanced group runs in the family's three engines, all from the
+  // pinned @playwright/test: projects are named <group>-<browser>.
+  projects: browsers.flatMap(browserName => [
     {
-      name: 'scenarios',
+      name: `files-${browserName}`,
+      testMatch: /examples\.spec\.ts$/,
+      grep: /copied/,
+      use: { browserName },
+    },
+    {
+      name: `scenarios-${browserName}`,
       testMatch: [/examples\.spec\.ts$/, scenarioFiles],
       grepInvert: /copied/,
+      use: { browserName },
     },
-    { name: 'site', testIgnore: [/examples\.spec\.ts$/, scenarioFiles] },
-  ],
+    {
+      name: `site-${browserName}`,
+      testIgnore: [/examples\.spec\.ts$/, scenarioFiles],
+      use: { browserName },
+    },
+  ]),
   webServer: {
     command: `bun run --cwd landing preview --host 127.0.0.1 --port ${requested} --ignore-lock`,
     url: origin + project.base,
