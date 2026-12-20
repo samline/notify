@@ -78,18 +78,24 @@ for (const theme of ['light', 'dark']) {
       document.documentElement.style.fontSize = '200%'
     }, theme)
     await page.locator('package-site-demo[data-preset=custom] [data-demo-action]').click()
-    const card = page.locator('.notify-receipt')
-    await expect
-      .poll(async () => {
-        const bounds = await card.boundingBox()
-        return Math.round(bounds!.y + bounds!.height)
-      })
-      .toBeLessThanOrEqual(720)
-    const box = await card.boundingBox()
-    expect(box!.y).toBeGreaterThanOrEqual(0)
-    expect(box!.x).toBeGreaterThanOrEqual(0)
-    expect(box!.y + box!.height).toBeLessThanOrEqual(720)
-    expect(box!.x + box!.width).toBeLessThanOrEqual(320)
+    // Before mounting, the first frame can already be inside the viewport.
+    // Measure all edges together after the entry transition has settled.
+    const toast = page.locator('[data-notify-toast][data-mounted=true][data-visible=true]')
+    const card = toast.locator('.notify-receipt')
+    await expect(card).toBeVisible()
+    await toast.evaluate(async element => {
+      await document.fonts.ready
+      await new Promise(resolve => requestAnimationFrame(resolve))
+      await Promise.allSettled(element.getAnimations().map(animation => animation.finished))
+    })
+    await expect(async () => {
+      const box = await card.boundingBox()
+      expect(box).not.toBeNull()
+      expect(box!.y).toBeGreaterThanOrEqual(0)
+      expect(box!.x).toBeGreaterThanOrEqual(0)
+      expect(box!.y + box!.height).toBeLessThanOrEqual(720)
+      expect(box!.x + box!.width).toBeLessThanOrEqual(320)
+    }).toPass({ timeout: 5000 })
     await expect(card).toHaveCSS('overflow-y', 'auto')
     await expect(card).toHaveCSS('font-family', /Inter/)
     const editor = page.getByRole('textbox', { name: 'Release note', exact: true })
@@ -102,7 +108,7 @@ for (const theme of ['light', 'dark']) {
       page.locator('package-site-demo[data-preset=custom] [data-demo-result]')
     ).toContainText('Readable at enlarged text')
     await page.getByRole('button', { name: 'Close release receipt', exact: true }).click()
-    await expect(card).toHaveCount(0)
+    await expect(page.locator('.notify-receipt')).toHaveCount(0)
   })
 }
 
