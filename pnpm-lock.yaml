@@ -213,8 +213,8 @@ importers:
         specifier: 1.65.2
         version: 1.65.2
       '@samline/notify':
-        specifier: ^5.1.0
-        version: 5.1.0
+        specifier: ^5.1.1
+        version: 5.1.1
       '@types/react':
         specifier: ^19.3.3
         version: 19.3.4
@@ -298,8 +298,8 @@ importers:
         specifier: 6.1.4
         version: 6.1.4
       '@samline/notify':
-        specifier: ^5.1.0
-        version: 5.1.0
+        specifier: ^5.1.1
+        version: 5.1.1
       '@tailwindcss/vite':
         specifier: 4.3.0
         version: 4.3.0(vite@8.4.2(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -1562,8 +1562,8 @@ packages:
     resolution: {integrity: sha512-5u7LthWsW3fSWABtn7x4t5mjxD5Pi7D8I4cO13f4R7VJQu6FKabgRr2Xm/qqK/kpWRanMPt9HYK+4XqqwLoK6g==}
     engines: {node: '>=20'}
 
-  '@samline/notify@5.1.0':
-    resolution: {integrity: sha512-663r9/pCY5bh4eam4lwWWus71kU9vqUBS6SdMYYr3DLAdjre6fePgKu3bH61+O4oP2U+4QzzVCBMQU+VkRqj6g==}
+  '@samline/notify@5.1.1':
+    resolution: {integrity: sha512-5/ZegaIGUC65zUzJyNUsr/7FGi8rcDpPJXzRJGX7jMyuAHRn+pAtOJtQit9BZyPuKcYhjuCugA/a+jeLe3cQUg==}
     engines: {node: '>=20'}
 
   '@shikijs/core@4.6.0':
@@ -4667,7 +4667,7 @@ snapshots:
 
   '@samline/drawer@6.1.4': {}
 
-  '@samline/notify@5.1.0': {}
+  '@samline/notify@5.1.1': {}
 
   '@shikijs/core@4.6.0':
     dependencies:
