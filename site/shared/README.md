@@ -6,7 +6,7 @@ styles/theme.css owns palette/font/spacing/focus/motion/breakpoint tokens. SiteH
 
 Components keep scoped CSS, processed scripts and lifecycle cleanup. DrawerStyles adapts vendor CSS inside native scope; Drawer owns actual gestures, animation, focus and locking. Reuse complete implementations rather than copies of their CSS.
 
-Run the root npm run verify after shared changes. Read ../ADAPTATION.md before moving these foundations into a package.
+Run the root bun run verify after shared changes. Read ../ADAPTATION.md before moving these foundations into a package.
 
 Interactive roots register arrow functions through lib/mount-elements.ts and return cleanup; tags are DOM scopes, not custom elements. CopyButton reads live code from its frame; only command controls pass explicit text. lib/demo-files.ts formats both complete and split loading modes from the same consumer integration, pruning unused scenario helpers and messages. lib/site-build.mjs is the shared CSS inlining policy. See ../UPSTREAM.md for reviewed commits and ../AGENTS.md for lifecycle/loading contracts.
 
