@@ -18,7 +18,7 @@
     "@samline/notify": "^5.1.1",
     "@tailwindcss/vite": "4.3.0",
     "astro": "^7.5.0",
-    "tailwindcss": "4.3.0"
+    "tailwindcss": "4.3.5"
   },
   "private": true,
   "devDependencies": {
